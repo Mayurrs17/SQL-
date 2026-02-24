@@ -1,0 +1,62 @@
+NUMERICAL FUNCTIONS 
+
+-- 1. Round Unit_Price to 2 decimal places
+SELECT ROUND(Unit_Price,2) FROM Orders;
+
+-- 2. Find total sales per order
+SELECT Order_ID, Quantity * Unit_Price AS Total_Sales
+FROM Orders;
+
+-- 3. Calculate average order value
+SELECT AVG(Quantity * Unit_Price) FROM Orders;
+
+-- 4. Find highest product price
+SELECT MAX(Unit_Price) FROM Orders;
+
+-- 5. Find lowest product price
+SELECT MIN(Unit_Price) FROM Orders;
+
+-- 6. Calculate percentage discount applied
+
+-- 7. Find modulus of Quantity divided by 2
+SELECT MOD(Quantity,2) FROM Orders;
+
+-- 8. Convert negative values to positive
+SELECT ABS(Unit_Price) FROM Orders;
+
+-- 9. Truncate price without rounding
+SELECT TRUNC(Unit_Price,2) FROM Orders;
+
+-- 10. Find square root of total sales
+SELECT SQRT(Quantity * Unit_Price) FROM Orders;
+
+-- 11. Calculate exponential value
+SELECT EXP(2) FROM dual;
+
+-- 12. Calculate power of 2^5
+SELECT POWER(2,5) FROM dual;
+
+-- 13. Find absolute difference between two prices
+SELECT ABS(799 - 650) FROM dual;
+
+-- 14. Calculate sales growth percentage
+
+-- 15. Random number between 1 and 100
+SELECT ROUND(DBMS_RANDOM.VALUE(1,100)) FROM dual;
+
+-- 16. Divide total sales by number of orders
+SELECT SUM(Quantity*Unit_Price)/COUNT(Order_ID)
+FROM Orders;
+
+-- 17. Find ceiling value of price
+SELECT CEIL(Unit_Price) FROM Orders;
+
+-- 18. Find floor value of price
+SELECT FLOOR(Unit_Price) FROM Orders;
+
+-- 19. Convert decimal to integer
+SELECT ROUND(Unit_Price) FROM Orders;
+
+-- 20. Calculate compound interest
+-- Example: P=1000, R=5%, T=2 years
+SELECT 1000 * POWER((1+0.05),2) FROM dual;
