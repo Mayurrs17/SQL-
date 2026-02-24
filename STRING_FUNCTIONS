@@ -1,0 +1,63 @@
+STRING FUNCTIONS
+-- 1. Convert all customer names to uppercase
+SELECT UPPER(Customer_Name) FROM Orders;
+
+-- 2. Extract first 5 characters from Product_Name
+SELECT SUBSTR(Product_Name,1,5) FROM Orders;
+
+-- 3. Find length of each Customer_Name
+SELECT Customer_Name, LENGTH(Customer_Name) FROM Orders;
+
+-- 4. Replace "Rice" with "Premium Rice"
+SELECT REPLACE(Product_Name,'Rice','Premium Rice') FROM Orders;
+
+-- 5. Remove leading and trailing spaces
+SELECT TRIM(Customer_Name) FROM Orders;
+
+-- 6. Concatenate First_Name and Last_Name as Full_Name
+
+-- 7. Customers whose names start with 'A'
+SELECT Customer_Name FROM Orders
+WHERE Customer_Name LIKE 'A%';
+
+-- 8. Extract domain name from Email_ID
+
+-- 9. Find position of '@' in Email_ID
+-- SELECT INSTR(Email_ID,'@') FROM Orders;
+
+-- 10. Reverse Product_Name
+SELECT REVERSE(Product_Name) FROM Orders;
+
+-- 11. Convert first letter of each word to uppercase
+SELECT INITCAP(Product_Name) FROM Orders;
+
+-- 12. Extract last 3 characters from Order_ID
+SELECT SUBSTR(Order_ID,-3) FROM Orders;
+
+-- 13. Count how many times letter 'a' appears in Customer_Name
+SELECT Customer_Name,
+LENGTH(Customer_Name) - LENGTH(REPLACE(LOWER(Customer_Name),'a',''))
+FROM Orders;
+
+-- 14. Mask last 4 digits of phone number
+
+-- 15. Split Full_Name into First_Name and Last_Name
+SELECT SUBSTR(Customer_Name,1,INSTR(Customer_Name,' ')-1) AS First_Name,
+SUBSTR(Customer_Name,INSTR(Customer_Name,' ')+1) AS Last_Name
+FROM Orders;
+
+-- 16. Remove special characters from Product_Code
+
+-- 17. Compare two columns ignoring case
+SELECT *
+FROM Orders
+WHERE UPPER(Product_Category) = UPPER(Product_Category);
+
+-- 18. Customers whose name contains 'kumar'
+SELECT Customer_Name FROM Orders
+WHERE LOWER(Customer_Name) LIKE '%kumar%';
+
+-- 19. Pad Order_ID with leading zeros (6 digits)
+SELECT LPAD(Order_ID,6,'0') FROM Orders;
+
+-- 20. Extract substring between two characters
